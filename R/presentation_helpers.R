@@ -249,7 +249,12 @@ plot_spict_trajectories <- function(spict) {
   }
 
   x <- spict$raw$summary
-  keep <- is.finite(x$year) & is.finite(x$BBmsy.est) & is.finite(x$FFmsy.est)
+  # Both columns are on the natural-log scale. spict-wise names them logBBmsy.est and
+  # logFFmsy.est; summaries written before spict-wise 0.2.15 called them BBmsy.est and
+  # FFmsy.est.
+  x$log_bb <- if ("logBBmsy.est" %in% names(x)) x$logBBmsy.est else x$BBmsy.est
+  x$log_ff <- if ("logFFmsy.est" %in% names(x)) x$logFFmsy.est else x$FFmsy.est
+  keep <- is.finite(x$year) & is.finite(x$log_bb) & is.finite(x$log_ff)
   x <- x[keep, , drop = FALSE]
 
   old_par <- par(no.readonly = TRUE)
@@ -258,7 +263,7 @@ plot_spict_trajectories <- function(spict) {
 
   plot(
     x$year,
-    exp(x$BBmsy.est),
+    exp(x$log_bb),
     type = "l",
     lwd = 3,
     col = "#056A89",
@@ -269,7 +274,7 @@ plot_spict_trajectories <- function(spict) {
 
   plot(
     x$year,
-    exp(x$FFmsy.est),
+    exp(x$log_ff),
     type = "l",
     lwd = 3,
     col = "#D44F56",
