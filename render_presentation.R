@@ -10,7 +10,8 @@ this_file <- function() {
   cmd_args <- commandArgs(trailingOnly = FALSE)
   file_arg <- sub("^--file=", "", grep("^--file=", cmd_args, value = TRUE))
   if (length(file_arg)) {
-    return(file_arg[[1]])
+    # Rscript encodes spaces in the script path as "~+~".
+    return(gsub("~+~", " ", file_arg[[1]], fixed = TRUE))
   }
   for (frame in rev(sys.frames())) {
     if (!is.null(frame$ofile)) {

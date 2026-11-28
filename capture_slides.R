@@ -180,7 +180,18 @@ if (is.na(capture_timeout) || capture_timeout <= 0) {
   stop("--timeout must be a positive number of seconds.")
 }
 query <- if (identical(fragment_state, "last")) "?qa-fragments=last" else ""
-html_url <- paste0("file://", URLencode(html_file), query)
+# Percent-encode each path segment so spaces, "#" and "?" survive, and keep a Windows drive
+# letter as "/C:/...".
+file_url <- function(path) {
+  path <- normalizePath(path, winslash = "/", mustWork = TRUE)
+  segments <- strsplit(path, "/", fixed = TRUE)[[1]]
+  is_drive <- grepl("^[A-Za-z]:$", segments)
+  segments[!is_drive] <- vapply(segments[!is_drive], URLencode, character(1), reserved = TRUE)
+  encoded <- paste(segments, collapse = "/")
+  if (!startsWith(encoded, "/")) encoded <- paste0("/", encoded)
+  paste0("file://", encoded)
+}
+html_url <- paste0(file_url(html_file), query)
 screenshot_files <- character(length(slide_ids))
 for (index in seq_along(slide_ids)) {
   slide_id <- slide_ids[[index]]

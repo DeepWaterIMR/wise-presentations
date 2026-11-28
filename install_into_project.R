@@ -12,6 +12,15 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 
+# The starter files are copied from beside this script, so the installer works from any
+# working directory. Rscript encodes spaces in the script path as "~+~".
+script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+source_root <- if (length(script_arg)) {
+  dirname(normalizePath(gsub("~+~", " ", sub("^--file=", "", script_arg[[1]]), fixed = TRUE)))
+} else {
+  getwd()
+}
+
 arg_value <- function(flag, default = NULL) {
   position <- match(flag, args)
   if (is.na(position)) {
@@ -154,13 +163,13 @@ message("Installing presentation starter into ", deck_dir)
 
 for (source in deck_files) {
   copy_one(
-    source,
+    file.path(source_root, source),
     file.path(deck_dir, source)
   )
 }
 
 for (source in root_files) {
-  copy_optional(source, file.path(target, source))
+  copy_optional(file.path(source_root, source), file.path(target, source))
 }
 
 warn_if_ignored(
@@ -181,7 +190,7 @@ message(
   presentation_dir,
   "/, or call render_presentation.R by path from another working directory:"
 )
-message("     /usr/local/bin/Rscript render_presentation.R --project-root ", target)
+message("     Rscript render_presentation.R --project-root ", shQuote(target))
 message("  5. Capture QA screenshots from ", presentation_dir, "/:")
-message("     /usr/local/bin/Rscript capture_slides.R")
+message("     Rscript capture_slides.R")
 message("  6. Add short make-presentation and review-presentation pointers to the project's AGENTS.md.")

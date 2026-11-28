@@ -4,6 +4,7 @@ args <- commandArgs(trailingOnly = TRUE)
 
 command_args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", grep("^--file=", command_args, value = TRUE))
+file_arg <- gsub("~+~", " ", file_arg, fixed = TRUE) # Rscript encodes spaces as "~+~"
 script_file <- if (length(file_arg)) normalizePath(file_arg[[1]], mustWork = TRUE) else normalizePath("scripts/generate_layout_catalog.R", mustWork = TRUE)
 repo_root <- dirname(dirname(script_file))
 

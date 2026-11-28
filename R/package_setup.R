@@ -6,6 +6,7 @@
   if (!length(pkgs)) return(invisible(NULL))
 
   repos <- getOption("repos")
+  if (is.null(repos)) repos <- character() # options(repos = NULL) is allowed
   if (is.na(repos["CRAN"]) || repos["CRAN"] == "@CRAN@") {
     repos["CRAN"] <- "https://cloud.r-project.org"
     options(repos = repos)

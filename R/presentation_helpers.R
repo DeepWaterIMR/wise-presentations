@@ -90,10 +90,12 @@ load_presentation_summary <- function(cfg) {
 }
 
 format_num <- function(x, digits = 2, suffix = "") {
-  if (is.null(x) || length(x) == 0 || is.na(x)) {
+  if (is.null(x) || length(x) == 0) {
     return("TBD")
   }
-  paste0(format(round(x, digits), trim = TRUE, big.mark = " "), suffix)
+  out <- paste0(format(round(x, digits), trim = TRUE, big.mark = " "), suffix)
+  out[is.na(x)] <- "TBD"
+  out
 }
 
 #' Name the models in the final-slide credit line
