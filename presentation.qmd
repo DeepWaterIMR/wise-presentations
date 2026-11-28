@@ -1026,7 +1026,7 @@ Thank you — questions and discussion
 :::
 
 ::: {.credit-note}
-The slides were made with [Quarto](https://quarto.org/) using [wise-presentations](https://deepwaterimr.github.io/wise-presentations/) and `r cfg$project$ai_model`.
+The slides were made with [Quarto](https://quarto.org/) using [wise-presentations](https://deepwaterimr.github.io/wise-presentations/) and `r ai_model_credit(cfg$project$ai_model)`.
 :::
 
 ::: {.notes}

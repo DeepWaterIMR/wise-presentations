@@ -44,7 +44,7 @@ The supported output is currently RevealJS HTML. A later evaluation should compa
 
 `Figure tabs` uses RevealJS’s Tabby markup (`.panel-tabset-tabby`) inside a Quarto `.panel-tabset`. The `print_tabs()` helper requires a named list with non-empty titles and supports an empty-list fallback. CI clicks every sampler tab and checks its visible image and minimum tab-label size.
 
-`Conclusion cards` uses equal-width columns for two to four short conclusions. The optional bottom graphic and fragment sign-off are demonstrated in the sampler. Every final slide carries a `.credit-note` with the building model read from `project.ai_model`; the installable configuration retains a placeholder until a project is authored.
+`Conclusion cards` uses equal-width columns for two to four short conclusions. The optional bottom graphic and fragment sign-off are demonstrated in the sampler. Every final slide carries a `.credit-note` naming the models listed in `project.ai_model` (appended, never replaced); the installable configuration retains a placeholder until a project is authored.
 
 The opening catalogue marker follows the title heading so it does not create an empty opening slide. The generator includes the preceding heading in that snippet; subsequent markers remain before their headings. Browser acceptance compares catalogue membership and order rather than a fixed layout count, then verifies the current layouts on desktop and mobile.
 

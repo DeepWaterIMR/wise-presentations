@@ -96,14 +96,26 @@ format_num <- function(x, digits = 2, suffix = "") {
   paste0(format(round(x, digits), trim = TRUE, big.mark = " "), suffix)
 }
 
+#' Name the models in the final-slide credit line
+#' @param models The project.ai_model list (or one name); every model that built or revised the deck.
+#' @return The names joined as "A", "A and B" or "A, B and C"; a placeholder when none is set.
+ai_model_credit <- function(models = NULL) {
+  models <- trimws(as.character(unlist(models, use.names = FALSE)))
+  models <- models[!is.na(models) & nzchar(models)]
+  if (!length(models)) return("[AI model name]")
+  if (length(models) == 1L) return(models)
+  paste(paste(models[-length(models)], collapse = ", "), "and", models[[length(models)]])
+}
+
 #' Label a prompt reply with the responding model's configured name
-#' @param model Concise model name, normally from project.ai_model.
+#' @param model Model name, or the list from project.ai_model, whose last entry is used.
 #' @return A model label, or "Agent reply" when no usable name is configured.
 prompt_reply_label <- function(model = NULL) {
-  if (!is.character(model) || length(model) != 1L || is.na(model)) {
+  if (is.list(model)) model <- unlist(model, use.names = FALSE)
+  if (!is.character(model) || !length(model) || is.na(model[[length(model)]])) {
     return("Agent reply")
   }
-  model <- trimws(sub("^Codex,\\s*", "", model))
+  model <- trimws(sub("^Codex,\\s*", "", model[[length(model)]]))
   if (!nzchar(model) || tolower(model) %in% c("ai model name", "model name")) {
     return("Agent reply")
   }

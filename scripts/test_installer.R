@@ -148,7 +148,11 @@ if (!file.exists(file.path(global_target, "unrelated-skill.txt"))) stop("Global 
 conflict <- run_global_installer(c("--target", global_target), expected_status = 1L)
 if (!grepl("Skill destination already exists", conflict, fixed = TRUE)) stop("Global installer did not protect existing skills.")
 run_global_installer(c("--target", global_target, "--force"))
-message("Global skill installer contract passed: five relocatable skills, conflict protection, and forced replacement.")
+backups <- list.files(file.path(dirname(global_target), "skill-backups"), recursive = TRUE,
+                      pattern = "^SKILL[.]md$")
+if (length(backups) != length(installed_skills)) stop("Forced replacement did not back up the existing skills.")
+unlink(file.path(dirname(global_target), "skill-backups"), recursive = TRUE)
+message("Global skill installer contract passed: five relocatable skills, conflict protection, and forced replacement with backup.")
 
 # Exercise the starter's actual declaration against the shared helper's API. No packages
 # are loaded or installed: injected functions verify the contract before a render.

@@ -155,13 +155,21 @@ if (!is.null(manifest_arg)) {
   }
 }
 
-old_screenshots <- setdiff(
-  list.files(output_dir, pattern = "^[a-z0-9-]+[.]png$", full.names = TRUE),
-  file.path(output_dir, "contact-sheet.png")
-)
-if (length(old_screenshots)) {
-  unlink(old_screenshots)
-}
+# Remove only screenshots this script wrote: the ones about to be recaptured (the wait below
+# needs them gone) and stale ones listed in the previous run's manifest. Other PNG files in
+# --output-dir are left alone.
+capture_manifest <- file.path(output_dir, ".capture-manifest")
+safe_ids <- gsub("[^[:alnum:]-]+", "-", slide_ids)
+previous <- if (file.exists(capture_manifest)) readLines(capture_manifest, warn = FALSE) else character()
+previous <- basename(previous[grepl("^[[:alnum:]-]+[.]png$", basename(previous))])
+old_screenshots <- file.path(output_dir, unique(c(paste0(safe_ids, ".png"), previous)))
+unlink(old_screenshots[file.exists(old_screenshots)])
+
+# Chrome's sandbox is kept unless it cannot work: CI containers and root sessions, or when
+# PRESENTATION_QA_NO_SANDBOX=true is set explicitly.
+no_sandbox <- nzchar(Sys.getenv("CI")) ||
+  identical(tolower(Sys.getenv("PRESENTATION_QA_NO_SANDBOX")), "true") ||
+  identical(unname(Sys.info()[["effective_user"]]), "root")
 
 fragment_state <- arg_value("--fragment-state", "initial")
 if (!fragment_state %in% c("initial", "last")) {
@@ -176,7 +184,7 @@ html_url <- paste0("file://", URLencode(html_file), query)
 screenshot_files <- character(length(slide_ids))
 for (index in seq_along(slide_ids)) {
   slide_id <- slide_ids[[index]]
-  safe_id <- gsub("[^[:alnum:]-]+", "-", slide_id)
+  safe_id <- safe_ids[[index]]
   screenshot_file <- normalizePath(
     file.path(output_dir, paste0(safe_id, ".png")),
     mustWork = FALSE
@@ -195,7 +203,7 @@ for (index in seq_along(slide_ids)) {
     "--disable-sync",
     "--hide-scrollbars",
     "--metrics-recording-only",
-    "--no-sandbox",
+    if (no_sandbox) "--no-sandbox",
     "--run-all-compositor-stages-before-draw",
     "--virtual-time-budget=1500",
     "--window-size=1600,900",
@@ -242,6 +250,8 @@ for (index in seq_along(slide_ids)) {
   unlink(browser_log)
   message("  captured: ", screenshot_file)
 }
+
+writeLines(basename(screenshot_files), capture_manifest)
 
 contact_sheet <- file.path(output_dir, "contact-sheet.png")
 if (requireNamespace("png", quietly = TRUE)) {

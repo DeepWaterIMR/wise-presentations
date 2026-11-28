@@ -16,11 +16,11 @@ Shared rules for scientific presentation projects based on this template. Task p
 
 ## Writing and approval
 
-- Do not hard-wrap prose. Keep each paragraph or list item on one source line and use line breaks only for real Markdown structure.
+- Do not hard-wrap prose in this repository or in the presentations it builds. Keep each paragraph or list item on one source line and use line breaks only for real Markdown structure. (wise-writing hard-wraps its own `.md` files; that rule covers only that repository.)
 - Keep visible slide text concise, professional, factual, and free of filler or promotional language.
 - Give each content slide a complete declarative sentence title that states its main message. Do not end the title with a full stop. Title and section slides are exceptions. `Prompt + output` slides may omit the visible title because the prompt establishes their purpose; use an empty heading to retain the slide anchor.
 - Do not invent text, results, or examples merely to fill space in a project presentation.
-- End every presentation with a `.credit-note` line on the final slide: "The slides were made with [Quarto](https://quarto.org/) using [wise-presentations](https://deepwaterimr.github.io/wise-presentations/) and <model>." The line reads `<model>` from `project.ai_model` in `presentation.yml`. Set it to a concise name for the model you, the agent building the presentation, are running as: product and model only, no version IDs or dates (for example "Claude Opus 5.5" or "Codex, GPT-6.1 Sol"). Check your own system information for the name; never copy it from this template, another deck, or another agent. When a different agent substantially revises the deck, it updates the field to its own model.
+- End every presentation with a `.credit-note` line on the final slide: "The slides were made with [Quarto](https://quarto.org/) using [wise-presentations](https://deepwaterimr.github.io/wise-presentations/) and <model>." The line reads `<model>` from `project.ai_model` in `presentation.yml`, a list of the models that built or substantially revised the deck. Follow wise-writing's AI-disclosure rule (`academic-style`, `references/ai-disclosure.md`): use the exact model name your own system information gives (for example "Claude Opus 5.5"), never one copied from this template, another deck, or another agent, and never a guessed version. **Append your model to the list; never replace a model that is already there.** Replace only the template placeholder.
 - Before editing a presentation, read `README.md`, `slide-plan.md`, and `presentation.yml`, then learn the surrounding analysis project.
 - For a new presentation, discuss audience, duration, purpose, meeting context, one-sentence story, and output filename. Propose a descriptive, searchable filename such as `<topic>-<meeting>-<YYYY-MM-DD>.html` and set it in `render.output_file`; `presentation.html` is only the fallback when no name is configured.
 - Draft and show `slide-plan.md`, then wait for explicit approval before expanding `presentation.qmd` or rendering.
@@ -56,7 +56,7 @@ Shared rules for scientific presentation projects based on this template. Task p
 ## Prompt + output
 
 - Use `.prompt-output` for the default beside arrangement; add `.prompt-output-above` or `.prompt-output-floating` for alternatives.
-- Keep the prompt concise and the reply to one first-person sentence describing the action taken. Label the reply with the responding model's own concise name, read from `project.ai_model` via `prompt_reply_label()`; use “Agent reply” only when the name is unavailable. Never copy another model's identity.
+- Keep the prompt concise and the reply to one first-person sentence describing the action taken. Label the reply with the responding model's own name, the last entry of `project.ai_model`, via `prompt_reply_label()`; use “Agent reply” only when the name is unavailable. Never copy another model's identity.
 - Prefer graphical outputs when they suit the prompt. Connect executed results to rerenderable sources. Clearly label any estimated, simulated, or illustrative preview; never imply that an analysis ran when it did not.
 - A scientific caption explains how to read the figure, including essential symbols, uncertainty, and units; the reply explains what the agent did. Put the caption directly below the output and detailed methods in notes.
 - Use floating bubbles only over empty regions; check data, axes, legends, and captions. Switch to beside or above when no safe space exists. Never alter results to make room.

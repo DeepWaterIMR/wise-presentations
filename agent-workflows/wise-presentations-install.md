@@ -8,7 +8,7 @@ Read `~/.wise-presentations/config.json` → `wise_presentations_path` or the Fi
 
 ## 2. Install the global skills
 
-If R is present, run `Rscript "<path>/scripts/install_global_skills.R"`. If not, use native file tools to copy each `.agents/skills/*` directory recursively, including its `references/`, into the active host’s user-level skill directory. Missing R must not block installing instructions. This installs the pack's skills under `~/.agents/skills/`; use `--target "<directory>"` to stage elsewhere. Existing skill folders are preserved unless the user explicitly requests replacement with `--force`. The project starter is separate: `Rscript "<path>/install_into_project.R" --target "<analysis-project>"` copies presentation files into `docs/presentation/` by default.
+If R is present, run `Rscript "<path>/scripts/install_global_skills.R"`. If not, use native file tools to copy each `.agents/skills/*` directory recursively, including its `references/`, into the active host’s user-level skill directory. Missing R must not block installing instructions. This installs the pack's skills under `~/.claude/skills/` and `~/.agents/skills/`; use `--target "<directory>"` to stage elsewhere. Existing skill folders are preserved unless the user explicitly requests replacement with `--force`, which moves them to `~/.agents/skill-backups/<timestamp>/` first. The project starter is separate: `Rscript "<path>/install_into_project.R" --target "<analysis-project>"` copies presentation files into `docs/presentation/` by default.
 
 ## 3. Check tools only when needed
 

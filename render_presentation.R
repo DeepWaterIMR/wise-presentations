@@ -127,14 +127,21 @@ render_once <- function() {
 }
 
 if (is.null(output_dir)) {
-  render_once()
-  report_output_size(output_file)
   local_assets <- file.path(
     dirname(normalizePath(output_file, mustWork = FALSE)),
     paste0(tools::file_path_sans_ext(basename(output_file)), "_files")
   )
+  # Remove the render's leftover asset folder only if this render created it; a folder that
+  # was already there may hold someone else's files.
+  assets_existed <- dir.exists(local_assets)
+  render_once()
+  report_output_size(output_file)
   if (dir.exists(local_assets)) {
-    unlink(local_assets, recursive = TRUE)
+    if (assets_existed) {
+      message("Left the existing folder in place: ", local_assets)
+    } else {
+      unlink(local_assets, recursive = TRUE)
+    }
   }
 } else {
   final_dir <- normalizePath(output_dir, mustWork = FALSE)

@@ -1,7 +1,7 @@
 [![Part of Fiskwise](https://deepwaterimr.github.io/fiskwise/assets/part-of-fiskwise.svg)](https://deepwaterimr.github.io/fiskwise/)
 
 <!-- version -->
-**Version 0.2.5** (2026-11-28)
+**Version 0.2.6** (2026-11-28)
 <!-- /version -->
 
 # wise-presentations
@@ -60,7 +60,7 @@ To install the three skill packages globally for your user account, run this fro
 Rscript scripts/install_global_skills.R
 ```
 
-This installs `make-presentation`, `review-presentation`, `maintain-presentation-template`, `wise-presentations-install`, and `wise-presentations-update` under `~/.agents/skills/`. Each skill carries its workflow reference, so it works outside the repository checkout. Existing skill folders are protected; pass `--force` only when you intend to replace these five packages. Use `--target` to stage or inspect an installation elsewhere.
+This installs `make-presentation`, `review-presentation`, `maintain-presentation-template`, `wise-presentations-install`, and `wise-presentations-update` under `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Codex and other agents), as the other Fiskwise packs do. Each skill carries its workflow reference, so it works outside the repository checkout. Existing skill folders are protected; pass `--force` only when you intend to replace these five packages, and the existing copies are moved to `~/.agents/skill-backups/<timestamp>/` first. Use `--target` to stage or inspect an installation elsewhere.
 
 This standalone installer is written in base R, so it requires `Rscript`; the Fiskwise core bootstrap uses filesystem copies when R is not yet available. Neither route installs R, Quarto, R packages, or model software.
 
@@ -80,7 +80,7 @@ Set a descriptive, searchable output filename such as `cod-assessment-afwg-2026-
 
 Use `Prompt + output` / `.prompt-output` to show a concise prompt, a one-sentence model reply, and a dominant result. The default places the exchange beside the output; add `.prompt-output-above` for a wide result or `.prompt-output-floating` when both bubbles fit in empty regions of the graphic. All three arrangements have copyable examples in the learning hub.
 
-Start with an empty heading such as `## {#my-demo .prompt-output}` to omit the visible title; add heading text when a title helps. Put the bubbles in `.prompt-dialogue` and the output in `.prompt-output-visual`, both inside `.prompt-output-body`. Label the reply with `prompt_reply_label(cfg$project$ai_model)` after recording the responding model's own concise name in `presentation.yml`; an unset or placeholder name falls back to “Agent reply”. The helper removes an optional `Codex, ` product prefix for the bubble, while the final-slide credit retains the configured value.
+Start with an empty heading such as `## {#my-demo .prompt-output}` to omit the visible title; add heading text when a title helps. Put the bubbles in `.prompt-dialogue` and the output in `.prompt-output-visual`, both inside `.prompt-output-body`. Label the reply with `prompt_reply_label(cfg$project$ai_model)` after appending the responding model's exact name to the `project.ai_model` list in `presentation.yml` (the label uses the last entry); an unset or placeholder name falls back to “Agent reply”. The helper removes an optional `Codex, ` product prefix for the bubble, while the final-slide credit retains the configured value.
 
 The reply describes the action in one first-person sentence. For scientific figures, use a short `fig-cap` when axes and legends leave needed context; it appears directly below the result and explains symbols, uncertainty, and units. Remove `fig-cap` when a caption is unnecessary. Use `fig-alt` for an accessible description. Detailed methods belong in speaker notes. The sampler's figure is simulated; real demonstrations must read rerenderable analysis results and identify any estimated preview honestly.
 

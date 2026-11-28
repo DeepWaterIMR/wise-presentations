@@ -200,7 +200,7 @@ export default function LearningHub({ initialEntries }: { initialEntries: Catalo
           <h2>Start with wise-writing; add presentation workflows when you need them.</h2>
           <p>wise-writing is the Fiskwise core. wise-presentations is an optional add-on for planning, building, and reviewing Quarto slide decks.</p>
         </div>
-        <p className="authoring-note">Use transparent plot, panel, and legend backgrounds; add <code>transparent_bg()</code> after a package theme. End the final slide with a <code>.credit-note</code> naming Quarto, wise-presentations, and the building agent’s model from <code>project.ai_model</code> in <code>presentation.yml</code>.</p>
+        <p className="authoring-note">Use transparent plot, panel, and legend backgrounds; add <code>transparent_bg()</code> after a package theme. End the final slide with a <code>.credit-note</code> naming Quarto, wise-presentations, and every model listed in <code>project.ai_model</code> in <code>presentation.yml</code>; each agent that builds or revises the deck appends its exact model name.</p>
         <p className="authoring-note">Agent skill setup does not install R, Quarto, R packages, or model software. Standalone install and update skills are available for this pack. The direct project starter copies files into an existing analysis project. Missing R packages are not installed by default; <code>renv</code> projects remain managed by renv. Install the Quarto CLI separately from the R package <code>quarto</code>.</p>
         <div className="quickstart-grid">
           <article className="quickstart-card featured">
