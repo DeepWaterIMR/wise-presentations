@@ -1,7 +1,7 @@
 [![Part of Fiskwise](https://deepwaterimr.github.io/fiskwise/assets/part-of-fiskwise.svg)](https://deepwaterimr.github.io/fiskwise/)
 
 <!-- version -->
-**Version 0.3.1** (2026-11-30)
+**Version 0.3.2** (2026-11-30)
 <!-- /version -->
 
 # wise-presentations

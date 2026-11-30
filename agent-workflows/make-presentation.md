@@ -28,6 +28,12 @@ Finish the final slide with the `.credit-note` production line from `AGENTS.md`,
 
 Use `.prompt-output` by default, adding `.prompt-output-above` or `.prompt-output-floating` when the output needs a different composition. Keep the prompt short and the reply to one first-person sentence describing what was done. Label the reply with the responding model's own concise name via `prompt_reply_label(cfg$project$ai_model)`, falling back to “Agent reply” only when unavailable. Prefer a graphical output that suits the request. Reuse rerenderable results and distinguish any estimated or simulated preview from an executed analysis. A short scientific caption belongs directly below the output; keep detailed methods in notes. For floating bubbles, check data, axes, legends, and captions and change arrangement if no empty region is available.
 
-## Review and deliver
+## PowerPoint
+
+This pack delivers RevealJS HTML (and PDF); it has no PowerPoint layouts yet. When the user needs a .pptx, say so first, then build a separate, plain deck rather than converting the HTML one:
+
+- Use Quarto's native `format: pptx`. It needs only R and Quarto. Use the institute's PowerPoint template as `reference-doc` when one is available, and insert the analysis project's own figure files so the deck matches the report.
+- Use the R packages officer and mschart only when the user asks for editable native charts. They are optional: install them through `r-package-setup` with the user's consent.
+- Check the deck visually in PowerPoint or LibreOffice when either is available. Without them, say that the slides were not checked visually, and check what can be read from the file: slide count, text length per placeholder, and image sizes within the slide.
 
 After building, follow the `review-presentation` skill. The presentation is not complete until the rendered path has been visually reviewed.

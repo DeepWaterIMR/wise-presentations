@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — 2026-11-30
+
+- `make-presentation` gains a "PowerPoint" section: a requested .pptx is a separate plain deck built with Quarto's native `pptx` format and the analysis project's figures; officer and mschart only for editable native charts; say when the slides could not be checked visually.
+
 ## 0.3.1 — 2026-11-30
 
 - Shared package helper: `FISKWISE_INSTALL_MISSING=false` blocks installs; the old `R_AW_INSTALL_MISSING=false` still works.

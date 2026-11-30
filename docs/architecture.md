@@ -36,7 +36,7 @@ The repository pins website dependencies in `website/package-lock.json` and CI R
 
 ## PowerPoint evaluation
 
-The supported output is currently RevealJS HTML. A later evaluation should compare Quarto's native PowerPoint output, a dedicated PowerPoint reference template, and image-based export of the reviewed HTML slides. RevealJS classes and CSS do not translate directly to editable PowerPoint layouts, so any PowerPoint route needs an explicit mapping and separate visual validation.
+The supported output is currently RevealJS HTML. A later evaluation should compare Quarto's native PowerPoint output, a dedicated PowerPoint reference template, and image-based export of the reviewed HTML slides. RevealJS classes and CSS do not translate directly to editable PowerPoint layouts, so any PowerPoint route needs an explicit mapping and separate visual validation. Until then, `make-presentation` ("PowerPoint") builds a requested .pptx as a separate plain deck with Quarto's native `pptx` format.
 
 ## Recent layout behavior
 
