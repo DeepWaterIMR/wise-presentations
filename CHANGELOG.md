@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-11-30
+
+- Shared package helper: `FISKWISE_INSTALL_MISSING=false` blocks installs; the old `R_AW_INSTALL_MISSING=false` still works.
+
 ## 0.3.0 — 2026-11-30
 
 Changes from the Fiskwise ecosystem review (0.2.4–0.2.8):
