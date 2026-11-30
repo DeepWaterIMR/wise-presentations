@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+Changes from the Fiskwise ecosystem review (0.2.4–0.2.8):
+
+- `capture_slides.R` deletes only the screenshots it wrote, runs Chrome without its sandbox only in CI or as root, and builds a percent-encoded `file://` URL that works with spaces, `#`, `?` and Windows drive letters.
+- `render_presentation.R` keeps a `_files/` folder that existed before the render.
+- `install_global_skills.R` installs to `~/.claude/skills` and `~/.agents/skills`, and `--force` backs up existing copies instead of deleting them. `install_into_project.R` copies from its own folder, so it runs from any working directory.
+- `project.ai_model` is a list of exact model names; each agent appends its own, following wise-writing's AI-disclosure rule.
+- Scripts decode Rscript's `~+~` encoding of spaces in their own path; `format_num()` accepts vectors; the shared package helper handles `repos = NULL`.
+- Shorter skill descriptions with "Use when" triggers; `license` fields.
+
 ## 0.2.3 — 2026-11-20
 
 - Theme type scale raised to the 0.2.2 rules: titles on the title slide, kickers, metadata, captions, card labels, metric notes, takeaways, tables (0.66 → 0.8 em; medium and tight densities 0.76 and 0.72 em), section labels and slide numbers. No visible sampler text is below 22 px except subscripts.
