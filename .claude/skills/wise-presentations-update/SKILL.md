@@ -1,6 +1,7 @@
 ---
 name: wise-presentations-update
-description: Update a standalone wise-presentations checkout and synchronize its skills. Preserve local work, require a clean fast-forward, and leave existing projects unchanged unless asked.
+description: Update a standalone wise-presentations checkout and re-sync its skills. Use when the user says "update wise-presentations". Needs a clean fast-forward and leaves existing projects unchanged.
+license: MIT
 ---
 
 Read [the workflow](references/workflow.md) and follow it.
