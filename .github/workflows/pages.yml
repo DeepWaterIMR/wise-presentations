@@ -40,6 +40,8 @@ jobs:
             any::png@0.1.9
             any::ggplot2@4.0.3
             any::tibble@3.3.1
+            any::xml2@1.6.0
+            any::rvest@1.0.5
             any::ggOceanMaps@3.0.1
           cache-version: 1
 

@@ -901,3 +901,28 @@ $presentation-font-size-root: 30px;
   display: block;
   width: 100%;
 }
+
+/* PDF export (?print-pdf or E, then Print > Save as PDF): reveal.js print CSS gives every
+   section height auto and padding 0, and re-centres .center slides (Quarto marks the title
+   slide .center) from a scrollHeight that counts the absolutely positioned picture. Restore
+   the title slide's 1600 x 900 canvas box and padding so that the footer's margin-top: auto
+   and the picture's top: 50% work as on screen. */
+html.reveal-print .reveal .slides section.title-slide {
+  height: 900px;
+  padding: 40px 54px !important;
+  top: 0 !important;
+}
+
+/* The same print CSS removes the edge-figure slide's right padding, which reserves the
+   figure half, and its height, which the panel's top: 0 and bottom: 0 stretch to. Restore
+   both so that the figure fills the right half from top to bottom edge as on screen. The
+   slide is not .center, so reveal.js already places its top. Quarto's overflow-x: auto on
+   .cell-output-display adds a scrollbar to the full-height panel in print; clip instead. */
+html.reveal-print .reveal .slides section.edge-figure {
+  height: 900px;
+  padding: 40px 52% 40px 54px !important;
+}
+
+html.reveal-print .reveal .slides section.edge-figure .edge-figure-panel .cell-output-display {
+  overflow: hidden;
+}

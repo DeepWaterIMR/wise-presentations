@@ -8,7 +8,7 @@ Read the slide source, configuration, theme, and recent analysis outputs. Confir
 
 ## Render
 
-Run `Rscript render_presentation.R` from the presentation folder or call the script by path. The script sets its own working directory, derives the browser title from `presentation.yml`, embeds resources, and reports output size. Treat missing dependencies or inputs as blockers; do not substitute stale values.
+Run `Rscript render_presentation.R` from the presentation folder or call the script by path. The script sets its own working directory, derives the browser title from `presentation.yml`, embeds resources, and reports output size. Treat missing dependencies or inputs as blockers; do not substitute stale values. R needs a UTF-8 locale for paths with non-ASCII letters: `render_presentation.R` and `capture_slides.R` switch to one when an agent shell starts R in the C locale, and stops with a message when none is available; then rerun with `LANG=en_US.UTF-8`.
 
 ## Capture and inspect
 
@@ -24,4 +24,4 @@ Fix source files, rerender, and reinspect affected slides without asking for ano
 
 ## Deliver
 
-Keep source, configuration, helpers, and the approved slide plan under version control. Deliver self-contained HTML and any requested PDF. Add PowerPoint only when a separately validated export workflow is required. Report incomplete coverage or unresolved layout risks explicitly.
+Keep source, configuration, helpers, and the approved slide plan under version control. Deliver self-contained HTML and any requested PDF. Export a PDF from reveal.js's PDF mode, not from the normal view: open the HTML with `?print-pdf` appended to the address (or press E), then in Chrome choose Print, Save as PDF, Landscape, Margins None, and Background graphics on. A plain print of the normal view gives an unstyled A4 flow. For an unattended export, run headless Chrome with an isolated profile, for example `chrome --headless=new --user-data-dir=<temporary folder> --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=<deck>.pdf "file://<path>/<deck>.html?print-pdf"`, and check that the PDF has one page per slide (rerun if it has only one). Inspect the title slide and every layout with an absolutely positioned figure in the PDF itself. Add PowerPoint only when a separately validated export workflow is required. Report incomplete coverage or unresolved layout risks explicitly.

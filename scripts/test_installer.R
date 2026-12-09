@@ -4,13 +4,24 @@ repo_root <- normalizePath(".", mustWork = TRUE)
 rscript <- file.path(R.home("bin"), "Rscript")
 installer <- file.path(repo_root, "install_into_project.R")
 
-run_installer <- function(arguments, expected_status = 0L) {
+# The installer looks for user-level skills under HOME, so each run gets a temporary HOME:
+# empty by default, or one with the deck skills installed.
+empty_home <- file.path(tempdir(), paste0("presentation-installer-home-empty-", Sys.getpid()))
+skills_home <- file.path(tempdir(), paste0("presentation-installer-home-skills-", Sys.getpid()))
+dir.create(empty_home, showWarnings = FALSE)
+for (skill in c("make-presentation", "review-presentation")) {
+  dir.create(file.path(skills_home, ".claude", "skills", skill), recursive = TRUE, showWarnings = FALSE)
+  writeLines("global skill", file.path(skills_home, ".claude", "skills", skill, "SKILL.md"))
+}
+
+run_installer <- function(arguments, expected_status = 0L, home = empty_home, env = character()) {
   output_file <- tempfile("installer-output-")
   status <- system2(
     rscript,
     args = c(shQuote(installer), vapply(arguments, shQuote, character(1))),
     stdout = output_file,
-    stderr = output_file
+    stderr = output_file,
+    env = c(paste0("HOME=", shQuote(home)), env)
   )
   if (is.null(status)) status <- 0L
   output <- paste(readLines(output_file, warn = FALSE), collapse = "\n")
@@ -31,6 +42,7 @@ project_default <- make_project("default")
 run_installer(c("--target", project_default))
 required_default <- c(
   file.path(project_default, "docs", "presentation", "presentation.qmd"),
+  file.path(project_default, "docs", "presentation", "R", "document_inputs.R"),
   file.path(project_default, "docs", "presentation", "R", "package_setup.R"),
   file.path(project_default, ".agents", "skills", "make-presentation", "SKILL.md"),
   file.path(project_default, ".agents", "skills", "make-presentation", "references", "workflow.md"),
@@ -106,7 +118,42 @@ if (!grepl("ignored by the target repository", ignored, fixed = TRUE)) {
   stop("Allowlist-style .gitignore warning was not emitted.")
 }
 
-message("Installer contract passed: default, custom, overwrite, traversal, optional shim, skill scope, and ignored-file warning.")
+# With the deck skills installed for the user, --skills auto adds only the deck files;
+# --skills yes still copies them and --skills no never does.
+project_global <- make_project("global")
+global <- run_installer(c("--target", project_global), home = skills_home)
+if (dir.exists(file.path(project_global, ".agents")) || dir.exists(file.path(project_global, ".claude")) ||
+    dir.exists(file.path(project_global, "agent-workflows"))) {
+  stop("Project skill copies were installed although the skills are installed for the user.")
+}
+if (!grepl("Skipped the project skill copies", global, fixed = TRUE) ||
+    !grepl("docs/presentation/presentation.qmd", global, fixed = TRUE)) {
+  stop("The installer did not report the skipped skills and the files it wrote.")
+}
+project_forced <- make_project("forced")
+run_installer(c("--target", project_forced, "--skills", "yes"), home = skills_home)
+if (!file.exists(file.path(project_forced, ".claude", "skills", "make-presentation", "SKILL.md"))) {
+  stop("--skills yes did not copy the project skills.")
+}
+project_none <- make_project("none")
+run_installer(c("--target", project_none, "--skills", "no"))
+if (dir.exists(file.path(project_none, ".agents"))) stop("--skills no copied the project skills.")
+invalid <- run_installer(c("--target", project_none, "--skills", "maybe"), expected_status = 1L)
+if (!grepl("--skills must be", invalid, fixed = TRUE)) stop("An invalid --skills value was not explained.")
+
+# Agent shells often run in the C locale; a target path with a non-ASCII letter must still
+# install, including the git check-ignore step.
+project_locale <- make_project("pr\u00f8ve")
+system2("git", c("-C", shQuote(project_locale), "init", "--quiet"))
+run_installer(
+  c("--target", project_locale, "--presentation-dir", "talk"),
+  env = c("LANG=C", "LC_ALL=C", "LC_CTYPE=C")
+)
+if (!file.exists(file.path(project_locale, "talk", "presentation.qmd"))) {
+  stop("Installation into a non-ASCII path failed in the C locale.")
+}
+
+message("Installer contract passed: default, custom, overwrite, traversal, optional shim, skill scope, user-level skills, C locale, and ignored-file warning.")
 
 # Global skill installation is exercised only in a temporary target.
 global_installer <- file.path(repo_root, "scripts", "install_global_skills.R")

@@ -220,7 +220,7 @@ export default function LearningHub({ initialEntries }: { initialEntries: Catalo
             <h3>Copy a presentation starter into an existing analysis project.</h3>
             <pre><code>{`Rscript install_into_project.R \\
   --target "/path/to/project"`}</code></pre>
-            <p>The default destination is <code>docs/presentation/</code>. This copies files into one project; it does not install global skills. Existing project-level agent guidance is not overwritten.</p>
+            <p>The default destination is <code>docs/presentation/</code>. This copies files into one project; it does not install global skills, and it copies project skills only when they are not already installed for your user account. Existing project-level agent guidance is not overwritten.</p>
           </article>
         </div>
       </section>

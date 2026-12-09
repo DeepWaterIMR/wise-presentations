@@ -22,7 +22,31 @@ When no compact summary exists, add project-relative inputs and a focused adapte
 
 Move detail into speaker notes, preserve scientific meaning and uncertainty, and follow the text budget and type sizes in `AGENTS.md`. Start each speaker note with its time, for example `**1:00.**`. Add captions when the analyst wants them; for scientific Prompt + output figures, recommend a short caption when axes and legends leave needed context.
 
+On the title slide, keep author, organisation and date as separate paragraphs (a blank line between them) inside `.title-meta`, also when copying the block from another deck. Never separate lines with Markdown hard breaks made of trailing spaces: editors and copy routes strip them, and the three items then run together on one line.
+
 Finish the final slide with the `.credit-note` production line from `AGENTS.md`, and append the exact name of the model you are running as to the `project.ai_model` list in `presentation.yml` (replace only the template placeholder; keep models already listed).
+
+## Decks fed from rendered documents
+
+When the deck must follow an analysis that keeps changing (a benchmark, an assessment rerun after model changes), take figures, tables and numbers from the analysis project's rendered Quarto documents so that no result is typed by hand. Render those documents with `embed-resources: true` and give every figure and table a Quarto label. In the deck's setup chunk, `source("R/document_inputs.R")` and register the documents once:
+
+```r
+docs <- doc_registry(
+  c(data = "data-report.html", model = "model-report.html"),
+  root = "../reports",
+  titles = c(data = "Data report", model = "Model report"),
+  url = "https://<published site>/"
+)
+```
+
+- `doc_figure(docs, "model", "fig-index")` writes the figure's embedded image to `assets/generated/` and returns its path for `![](...)`. Pass `transparent = "edge"` for maps (white connected to the image edge becomes transparent, so a white sea inside the map stays) or `"all"` for charts (all near-white pixels, including panel backgrounds); `make_transparent()` does the same for any PNG or JPEG.
+- `doc_table(docs, key, "tbl-label")` returns a table as character columns; convert cells with `doc_number()`.
+- `doc_match(docs, key, pattern)` returns the capture groups of a sentence in the document's text, for a number in a title or note.
+- `doc_note(docs, key, "fig-label")` gives a speaker-note source line with the document's link, version (`doc_version()`) and the figure caption; `doc_link()` gives the link alone.
+- Compute result titles with inline R from the analysis configuration (the selected model, its terms and family, thresholds) or from `doc_match()`, never as typed text.
+- When the deck reads cached model results, have the analysis call `write_cache_stamp(spec, file)` with the specification that produced them, and call `check_cache_stamp(spec, file)` at the top of the deck with the specification read from the same configuration, so the render stops when the caches are older than the model.
+
+Every helper stops with a message naming the document when a file, label or sentence is gone; fix the label or pattern rather than falling back to a typed value. Refresh in order: rerun the analysis, rerender its documents, then rerender the deck and review it. Redraw a figure in the deck instead when the document's version is unsuitable for slides (for example a JPEG map with a white sea, or small labels), using the analysis project's own data and plotting functions.
 
 ## Demonstrate prompts
 

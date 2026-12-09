@@ -21,6 +21,29 @@ this_file <- function() {
   NULL
 }
 
+# Paths with non-ASCII letters (for example "å") need a UTF-8 locale: in the C locale that
+# agent shells often start with, system2() and sf/GDAL cannot handle them. Switch to a
+# UTF-8 locale here and in the environment of child processes (git, Quarto, R), or stop
+# with a message that says how to set one.
+ensure_utf8_locale <- function() {
+  if (isTRUE(l10n_info()[["UTF-8"]])) {
+    return(invisible(TRUE))
+  }
+  for (candidate in c("C.UTF-8", "en_US.UTF-8", "en_GB.UTF-8")) {
+    if (nzchar(suppressWarnings(Sys.setlocale("LC_CTYPE", candidate)))) {
+      Sys.setenv(LANG = candidate, LC_CTYPE = candidate)
+      Sys.unsetenv("LC_ALL")
+      return(invisible(TRUE))
+    }
+  }
+  stop(
+    "R is not running in a UTF-8 locale. Set one before running this script, ",
+    "for example: LANG=en_US.UTF-8 Rscript ...",
+    call. = FALSE
+  )
+}
+ensure_utf8_locale()
+
 original_wd <- getwd()
 on.exit(setwd(original_wd), add = TRUE)
 setwd(dirname(normalizePath(this_file())))

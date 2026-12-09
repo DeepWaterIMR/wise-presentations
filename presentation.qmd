@@ -174,8 +174,10 @@ arctic_map
 :::
 
 ::: {.title-meta}
-`r paste(cfg$project$authors, collapse = ", ")`  
-`r cfg$project$organisation`  
+`r paste(cfg$project$authors, collapse = ", ")`
+
+`r cfg$project$organisation`
+
 `r cfg$project$date`
 :::
 :::
