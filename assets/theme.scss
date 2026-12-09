@@ -926,3 +926,16 @@ html.reveal-print .reveal .slides section.edge-figure {
 html.reveal-print .reveal .slides section.edge-figure .edge-figure-panel .cell-output-display {
   overflow: hidden;
 }
+
+/* Prompt + output fills the slide height with a flex column (height: 100%), and the figure
+   takes the space the bubbles leave. With the print CSS's height auto and padding 0 the
+   figure grows to its natural size, pushes the caption off the page and gains a scrollbar.
+   Restore the 1600 x 900 box and padding so that the figure is sized as on screen. */
+html.reveal-print .reveal .slides section.prompt-output {
+  height: 900px;
+  padding: 40px 54px !important;
+}
+
+html.reveal-print .reveal .slides section.prompt-output .cell-output-display {
+  overflow: hidden;
+}

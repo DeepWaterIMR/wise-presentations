@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.9 — 2026-12-09
+
+- PDF export: Prompt + output slides (beside, above and floating) keep their 1600 × 900 box and padding in reveal.js PDF mode, so the figure is sized as on screen instead of growing to its natural size, pushing the caption off the page and showing a scrollbar.
+
+Validation: the sampler was exported to PDF with headless Chrome before and after; only the three Prompt + output pages changed, and they now match the screen layout with their captions. All 26 screen captures are pixel-identical.
+
 ## 0.3.8 — 2026-12-09
 
 - PDF export: the `edge-figure` slide keeps its 1600 × 900 box and its right padding in reveal.js PDF mode, so the figure fills the right half from top to bottom edge as on screen instead of drifting up over the title and bullets. Quarto's `overflow-x: auto` on `.cell-output-display` is clipped inside the full-height panel in print, where it otherwise drew a scrollbar at the slide edge.
