@@ -176,6 +176,7 @@ deck_files <- c(
   "capture_slides.R",
   file.path("R", "package_setup.R"),
   file.path("R", "presentation_helpers.R"),
+  file.path("R", "document_inputs.R"),
   file.path("assets", "theme.scss"),
   file.path("assets", "qa-fragments.html"),
   file.path("assets", "HI_logo_farger_engelsk.png"),

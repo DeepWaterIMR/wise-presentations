@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.7 — 2026-12-09
+
+- New `R/document_inputs.R`, installed with the deck: helpers that read figures (`doc_figure()`), captions, tables (`doc_table()`), numbers in sentences (`doc_match()`), versions and links from rendered Quarto documents by their labels, and stop when a label or sentence is gone; `make_transparent()` removes white backgrounds from maps (edge flood fill) or charts (all near-white pixels); `write_cache_stamp()` and `check_cache_stamp()` stop a render when cached results are older than the model specification. `make-presentation` gains a "Decks fed from rendered documents" section with the refresh order (#5). The helpers generalise those of a project whose decks were rebuilt several times after model changes without editing slide text.
+- CI installs xml2 and rvest for the helper tests.
+
+Validation: helper tests (a minimal document with Quarto's figure, table and title-block markup; renamed labels, reworded sentences, a missing document and a changed specification stop) and installer tests passed; the helpers were also run on a document rendered with Quarto 1.9.
+
 ## 0.3.6 — 2026-12-09
 
 - PDF export: in reveal.js PDF mode the title slide keeps its 1600 × 900 box and padding, so the author and logo footer stays at the bottom and the title picture stays centred on the right instead of the footer collapsing under the subtitle and the picture drifting (#2, thanks @AlexRosCas for the diagnosis and fix). `review-presentation` and the README describe how to export a PDF (`?print-pdf` or E, then Save as PDF), including a headless Chrome command.

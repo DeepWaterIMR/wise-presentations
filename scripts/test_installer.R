@@ -42,6 +42,7 @@ project_default <- make_project("default")
 run_installer(c("--target", project_default))
 required_default <- c(
   file.path(project_default, "docs", "presentation", "presentation.qmd"),
+  file.path(project_default, "docs", "presentation", "R", "document_inputs.R"),
   file.path(project_default, "docs", "presentation", "R", "package_setup.R"),
   file.path(project_default, ".agents", "skills", "make-presentation", "SKILL.md"),
   file.path(project_default, ".agents", "skills", "make-presentation", "references", "workflow.md"),

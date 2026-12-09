@@ -1,7 +1,7 @@
 [![Part of Fiskwise](https://deepwaterimr.github.io/fiskwise/assets/part-of-fiskwise.svg)](https://deepwaterimr.github.io/fiskwise/)
 
 <!-- version -->
-**Version 0.3.6** (2026-12-09)
+**Version 0.3.7** (2026-12-09)
 <!-- /version -->
 
 # wise-presentations
@@ -73,7 +73,8 @@ This standalone installer is written in base R, so it requires `Rscript`; the Fi
 5. Build the presentation from the approved plan.
 6. Run `Rscript render_presentation.R`.
 7. Run `Rscript capture_slides.R` and inspect every slide plus the contact sheet.
-8. If a PDF is needed, open the HTML with `?print-pdf` appended to the address (or press E), then in Chrome use Print, Save as PDF, Landscape, Margins None, Background graphics on. Printing the normal view does not give slide pages.
+8. For a deck that follows a changing analysis, read figures, tables and numbers from its rendered Quarto documents with the helpers in `R/document_inputs.R` (see `make-presentation`), so a rerun reaches the slides without retyping.
+9. If a PDF is needed, open the HTML with `?print-pdf` appended to the address (or press E), then in Chrome use Print, Save as PDF, Landscape, Margins None, Background graphics on. Printing the normal view does not give slide pages.
 
 Set a descriptive, searchable output filename such as `cod-assessment-afwg-2026-04-21.html` in `render.output_file` in `presentation.yml` (or pass `--output-file`); `capture_slides.R` reads the same setting. `presentation.html` is only the fallback when no name is configured. PowerPoint export is not yet part of the supported workflow; it will be evaluated after the HTML layouts are settled.
 
@@ -94,6 +95,7 @@ Floating placement is intentionally conservative, not automatic collision avoida
 - `slide-layouts.yml` is the repository's public layout catalogue. Stable IDs connect sampler slides, source snippets, previews, and learning-hub links.
 - `assets/theme.scss` contains the reusable visual system.
 - `R/presentation_helpers.R` contains small adapters and plotting helpers.
+- `R/document_inputs.R` reads figures, tables and numbers from rendered Quarto documents by their labels, for decks that follow a changing analysis.
 
 ## Development
 
