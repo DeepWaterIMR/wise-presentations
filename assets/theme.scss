@@ -861,8 +861,14 @@ $presentation-font-size-root: 30px;
   margin-top: auto;
 }
 
-.reveal .slides section.slide:not(.prompt-output):not(.title-slide):not(.edge-figure):not(.background-image-slide):not(.full-figure) > *:has(+ aside.notes) {
-  margin-bottom: auto;
+/* The space below the content comes from an empty in-flow pseudo-element placed
+   last (order: 1), not from the element before the speaker notes. The content is
+   then centred whatever follows it in the source: speaker notes, an absolutely
+   positioned footer or link (which takes no space), or nothing at all. */
+.reveal .slides section.slide:not(.prompt-output):not(.title-slide):not(.edge-figure):not(.background-image-slide):not(.full-figure)::before {
+  content: "";
+  order: 1;
+  margin-top: auto;
 }
 
 /* Title picture: a figure central to the talk on the right of the title block. */
