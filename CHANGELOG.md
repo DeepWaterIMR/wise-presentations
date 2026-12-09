@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6 — 2026-12-09
+
+- PDF export: in reveal.js PDF mode the title slide keeps its 1600 × 900 box and padding, so the author and logo footer stays at the bottom and the title picture stays centred on the right instead of the footer collapsing under the subtitle and the picture drifting (#2, thanks @AlexRosCas for the diagnosis and fix). `review-presentation` and the README describe how to export a PDF (`?print-pdf` or E, then Save as PDF), including a headless Chrome command.
+
+Validation: the sampler was exported to PDF with headless Chrome before and after the change; only page 1 (title slide) changed and now matches the HTML layout, and the other 25 pages are pixel-identical. A general padding restore for all slides in print mode was tried and dropped: it added a scrollbar to the floating Prompt + output slide.
+
 ## 0.3.5 — 2026-12-09
 
 - Title slide: author, organisation and date in `.title-meta` are separate paragraphs (blank lines between them) instead of lines ended by two trailing spaces, which editors and copy routes strip so that the three items ran together on one line (#6). `scripts/test_helpers.R` fails when the block uses trailing spaces or puts two items in one paragraph, and `make-presentation` says to keep them separate when copying the block from another deck.

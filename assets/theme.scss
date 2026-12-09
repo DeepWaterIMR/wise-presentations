@@ -901,3 +901,14 @@ $presentation-font-size-root: 30px;
   display: block;
   width: 100%;
 }
+
+/* PDF export (?print-pdf or E, then Print > Save as PDF): reveal.js print CSS gives every
+   section height auto and padding 0, and re-centres .center slides (Quarto marks the title
+   slide .center) from a scrollHeight that counts the absolutely positioned picture. Restore
+   the title slide's 1600 x 900 canvas box and padding so that the footer's margin-top: auto
+   and the picture's top: 50% work as on screen. */
+html.reveal-print .reveal .slides section.title-slide {
+  height: 900px;
+  padding: 40px 54px !important;
+  top: 0 !important;
+}
