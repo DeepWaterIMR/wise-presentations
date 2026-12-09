@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.8 — 2026-12-09
+
+- PDF export: the `edge-figure` slide keeps its 1600 × 900 box and its right padding in reveal.js PDF mode, so the figure fills the right half from top to bottom edge as on screen instead of drifting up over the title and bullets. Quarto's `overflow-x: auto` on `.cell-output-display` is clipped inside the full-height panel in print, where it otherwise drew a scrollbar at the slide edge.
+
+Validation: the sampler was exported to PDF with headless Chrome before and after the change; only page 12 (`edge-figure`) changed and now matches the HTML layout, and the other 25 pages are pixel-identical. Screen captures of all 26 slides are pixel-identical. The title slide, Prompt + output, concept, map and conclusion slides were checked in the PDF; the Prompt + output slides still differ from the screen in print (scrollbar, enlarged figure, clipped caption), which this change leaves alone.
+
 ## 0.3.7 — 2026-12-09
 
 - New `R/document_inputs.R`, installed with the deck: helpers that read figures (`doc_figure()`), captions, tables (`doc_table()`), numbers in sentences (`doc_match()`), versions and links from rendered Quarto documents by their labels, and stop when a label or sentence is gone; `make_transparent()` removes white backgrounds from maps (edge flood fill) or charts (all near-white pixels); `write_cache_stamp()` and `check_cache_stamp()` stop a render when cached results are older than the model specification. `make-presentation` gains a "Decks fed from rendered documents" section with the refresh order (#5). The helpers generalise those of a project whose decks were rebuilt several times after model changes without editing slide text.

@@ -912,3 +912,17 @@ html.reveal-print .reveal .slides section.title-slide {
   padding: 40px 54px !important;
   top: 0 !important;
 }
+
+/* The same print CSS removes the edge-figure slide's right padding, which reserves the
+   figure half, and its height, which the panel's top: 0 and bottom: 0 stretch to. Restore
+   both so that the figure fills the right half from top to bottom edge as on screen. The
+   slide is not .center, so reveal.js already places its top. Quarto's overflow-x: auto on
+   .cell-output-display adds a scrollbar to the full-height panel in print; clip instead. */
+html.reveal-print .reveal .slides section.edge-figure {
+  height: 900px;
+  padding: 40px 52% 40px 54px !important;
+}
+
+html.reveal-print .reveal .slides section.edge-figure .edge-figure-panel .cell-output-display {
+  overflow: hidden;
+}
