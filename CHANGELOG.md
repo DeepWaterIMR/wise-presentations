@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3 — 2026-12-09
+
+- Theme: the vertical centring of short content (0.2.3) gets the space below the content from an empty in-flow `::before` spacer placed last (`order: 1`), rather than a bottom margin on the element before the speaker notes. Content no longer drops to the bottom of slides that have no notes, or whose last element is absolutely positioned (a footer or link that takes no space).
+
+Validation: helper tests, skill validation and installer tests passed. The sampler rendered, and screenshots of all 26 slides were compared before and after the change: only `layout-guide` (a slide without notes) changed, and its table is now centred; the other 25 slides are pixel-identical.
+
 ## 0.3.2 — 2026-11-30
 
 - `make-presentation` gains a "PowerPoint" section: a requested .pptx is a separate plain deck built with Quarto's native `pptx` format and the analysis project's figures; officer and mschart only for editable native charts; say when the slides could not be checked visually.
