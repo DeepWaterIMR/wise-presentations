@@ -6,9 +6,39 @@
 #     --target /path/to/project \
 #     --presentation-dir presentation
 #   Rscript install_into_project.R --target /path/to/project --force
+#   Rscript install_into_project.R --target /path/to/project --skills yes
 #
 # The installer does not edit or overwrite the target project's AGENTS.md or
 # CLAUDE.md. Those files often contain domain-specific guidance.
+#
+# --skills auto (default) copies the make-presentation and review-presentation skills into
+# the project root only when they are not installed for the user (~/.claude/skills or
+# ~/.agents/skills, as Fiskwise and wise-presentations-install do): project copies would
+# duplicate them and go stale when the pack is updated. --skills yes always copies them;
+# --skills no never does.
+
+# Paths with non-ASCII letters (for example "å") need a UTF-8 locale: in the C locale that
+# agent shells often start with, system2() and sf/GDAL cannot handle them. Switch to a
+# UTF-8 locale here and in the environment of child processes (git, Quarto, R), or stop
+# with a message that says how to set one.
+ensure_utf8_locale <- function() {
+  if (isTRUE(l10n_info()[["UTF-8"]])) {
+    return(invisible(TRUE))
+  }
+  for (candidate in c("C.UTF-8", "en_US.UTF-8", "en_GB.UTF-8")) {
+    if (nzchar(suppressWarnings(Sys.setlocale("LC_CTYPE", candidate)))) {
+      Sys.setenv(LANG = candidate, LC_CTYPE = candidate)
+      Sys.unsetenv("LC_ALL")
+      return(invisible(TRUE))
+    }
+  }
+  stop(
+    "R is not running in a UTF-8 locale. Set one before running this script, ",
+    "for example: LANG=en_US.UTF-8 Rscript ...",
+    call. = FALSE
+  )
+}
+ensure_utf8_locale()
 
 args <- commandArgs(trailingOnly = TRUE)
 
@@ -36,7 +66,7 @@ target <- arg_value("--target")
 if (is.null(target)) {
   stop(
     "Usage: Rscript install_into_project.R --target /path/to/project ",
-    "[--presentation-dir docs/presentation] [--force]"
+    "[--presentation-dir docs/presentation] [--skills auto|yes|no] [--force]"
   )
 }
 
@@ -56,6 +86,12 @@ if (identical(deck_dir, target)) {
   stop("--presentation-dir must name a folder within the target project.")
 }
 force <- "--force" %in% args
+skills_mode <- arg_value("--skills", "auto")
+if (!skills_mode %in% c("auto", "yes", "no")) {
+  stop("--skills must be auto, yes or no.")
+}
+
+installed_files <- character()
 
 copy_one <- function(source, destination) {
   if (file.exists(destination) && !force) {
@@ -70,7 +106,7 @@ copy_one <- function(source, destination) {
   if (!file.copy(source, destination, overwrite = force)) {
     stop("Failed to copy ", source, " to ", destination)
   }
-  message("  installed: ", destination)
+  installed_files <<- c(installed_files, destination)
 }
 
 copy_optional <- function(source, destination) {
@@ -159,6 +195,22 @@ root_files <- c(
   file.path(".claude", "skills", "review-presentation", "references", "workflow.md")
 )
 
+# The deck skills are registered for the user when both have a SKILL.md in one of the
+# user-level skill directories.
+global_skill_dirs <- path.expand(c("~/.claude/skills", "~/.agents/skills"))
+skills_registered <- vapply(
+  global_skill_dirs,
+  function(directory) {
+    all(file.exists(file.path(directory, c("make-presentation", "review-presentation"), "SKILL.md")))
+  },
+  logical(1)
+)
+install_skills <- switch(skills_mode,
+  yes = TRUE,
+  no = FALSE,
+  auto = !any(skills_registered)
+)
+
 message("Installing presentation starter into ", deck_dir)
 
 for (source in deck_files) {
@@ -168,18 +220,26 @@ for (source in deck_files) {
   )
 }
 
-for (source in root_files) {
-  copy_optional(file.path(source_root, source), file.path(target, source))
+if (install_skills) {
+  for (source in root_files) {
+    copy_optional(file.path(source_root, source), file.path(target, source))
+  }
+} else if (identical(skills_mode, "auto")) {
+  message(
+    "Skipped the project skill copies: make-presentation and review-presentation are ",
+    "installed in ", paste(global_skill_dirs[skills_registered], collapse = " and "),
+    ". Use --skills yes to copy them into the project anyway."
+  )
+} else {
+  message("Skipped the project skill copies (--skills no).")
 }
 
-warn_if_ignored(
-  target,
-  c(
-    file.path(deck_dir, deck_files),
-    file.path(target, root_files)
-  )
-)
+warn_if_ignored(target, installed_files)
 
+message("")
+message("Wrote ", length(installed_files), " files:")
+prefix <- paste0(target, .Platform$file.sep)
+message(paste0("  ", sub(prefix, "", installed_files, fixed = TRUE), collapse = "\n"))
 message("")
 message("Next steps:")
 message("  1. Familiarize yourself with the analysis project.")

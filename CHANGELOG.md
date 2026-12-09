@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.4 — 2026-12-09
+
+- Installer: the `make-presentation` and `review-presentation` skill copies (and `agent-workflows/`) go into the project root only when the skills are not already installed for the user in `~/.claude/skills/` or `~/.agents/skills/` (new `--skills auto|yes|no`, default `auto`). Project copies duplicated the global skills and went stale when the pack was updated (#4). The installer now lists the files it wrote.
+- `install_into_project.R`, `render_presentation.R` and `capture_slides.R` switch to a UTF-8 locale when R starts in the C locale, as agent shells often do, and pass it to child processes; paths with letters such as å or ø failed in `system2()` and in sf/GDAL. With no UTF-8 locale available they stop and say to set `LANG` (#3).
+
+Validation: installer tests (new cases: user-level skills present, `--skills yes|no`, a non-ASCII target path in the C locale) and skill validation passed.
+
 ## 0.3.3 — 2026-12-09
 
 - Theme: the vertical centring of short content (0.2.3) gets the space below the content from an empty in-flow `::before` spacer placed last (`order: 1`), rather than a bottom margin on the element before the speaker notes. Content no longer drops to the bottom of slides that have no notes, or whose last element is absolutely positioned (a footer or link that takes no space).

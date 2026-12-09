@@ -1,7 +1,7 @@
 [![Part of Fiskwise](https://deepwaterimr.github.io/fiskwise/assets/part-of-fiskwise.svg)](https://deepwaterimr.github.io/fiskwise/)
 
 <!-- version -->
-**Version 0.3.3** (2026-12-09)
+**Version 0.3.4** (2026-12-09)
 <!-- /version -->
 
 # wise-presentations
@@ -52,7 +52,7 @@ From a clone of this repository:
 Rscript install_into_project.R --target "/path/to/project"
 ```
 
-The default destination is `docs/presentation/`. Use `--presentation-dir presentation` to choose another project-relative folder. The installer refuses to overwrite existing presentation files unless `--force` is supplied, never overwrites project-level agent guidance, and warns when required files are ignored by Git.
+The default destination is `docs/presentation/`. Use `--presentation-dir presentation` to choose another project-relative folder. The installer refuses to overwrite existing presentation files unless `--force` is supplied, never overwrites project-level agent guidance, warns when required files are ignored by Git, and lists the files it wrote. It copies the `make-presentation` and `review-presentation` skills into the project root only when they are not already installed for your user account (`~/.claude/skills/` or `~/.agents/skills/`), so that project copies do not shadow the global skills and go stale; `--skills yes` always copies them and `--skills no` never does. The installer, `render_presentation.R` and `capture_slides.R` switch to a UTF-8 locale when R starts in the C locale (common in agent shells), because paths with letters such as å or ø fail otherwise; if no UTF-8 locale is available they stop and ask you to set `LANG`, for example `LANG=en_US.UTF-8`.
 
 To install the three skill packages globally for your user account, run this from the repository:
 

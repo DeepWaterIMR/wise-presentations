@@ -8,7 +8,7 @@ Read the slide source, configuration, theme, and recent analysis outputs. Confir
 
 ## Render
 
-Run `Rscript render_presentation.R` from the presentation folder or call the script by path. The script sets its own working directory, derives the browser title from `presentation.yml`, embeds resources, and reports output size. Treat missing dependencies or inputs as blockers; do not substitute stale values.
+Run `Rscript render_presentation.R` from the presentation folder or call the script by path. The script sets its own working directory, derives the browser title from `presentation.yml`, embeds resources, and reports output size. Treat missing dependencies or inputs as blockers; do not substitute stale values. R needs a UTF-8 locale for paths with non-ASCII letters: `render_presentation.R` and `capture_slides.R` switch to one when an agent shell starts R in the C locale, and stops with a message when none is available; then rerun with `LANG=en_US.UTF-8`.
 
 ## Capture and inspect
 
