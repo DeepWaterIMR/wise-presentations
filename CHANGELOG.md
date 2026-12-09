@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 — 2026-12-09
+
+- Title slide: author, organisation and date in `.title-meta` are separate paragraphs (blank lines between them) instead of lines ended by two trailing spaces, which editors and copy routes strip so that the three items ran together on one line (#6). `scripts/test_helpers.R` fails when the block uses trailing spaces or puts two items in one paragraph, and `make-presentation` says to keep them separate when copying the block from another deck.
+
+Validation: helper tests passed, and they fail on the previous template.
+
 ## 0.3.4 — 2026-12-09
 
 - Installer: the `make-presentation` and `review-presentation` skill copies (and `agent-workflows/`) go into the project root only when the skills are not already installed for the user in `~/.claude/skills/` or `~/.agents/skills/` (new `--skills auto|yes|no`, default `auto`). Project copies duplicated the global skills and went stale when the pack was updated (#4). The installer now lists the files it wrote.

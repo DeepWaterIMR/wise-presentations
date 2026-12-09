@@ -22,6 +22,8 @@ When no compact summary exists, add project-relative inputs and a focused adapte
 
 Move detail into speaker notes, preserve scientific meaning and uncertainty, and follow the text budget and type sizes in `AGENTS.md`. Start each speaker note with its time, for example `**1:00.**`. Add captions when the analyst wants them; for scientific Prompt + output figures, recommend a short caption when axes and legends leave needed context.
 
+On the title slide, keep author, organisation and date as separate paragraphs (a blank line between them) inside `.title-meta`, also when copying the block from another deck. Never separate lines with Markdown hard breaks made of trailing spaces: editors and copy routes strip them, and the three items then run together on one line.
+
 Finish the final slide with the `.credit-note` production line from `AGENTS.md`, and append the exact name of the model you are running as to the `project.ai_model` list in `presentation.yml` (replace only the template placeholder; keep models already listed).
 
 ## Demonstrate prompts
